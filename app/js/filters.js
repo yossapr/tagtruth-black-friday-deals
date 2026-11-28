@@ -25,6 +25,7 @@ export function readState(hash) {
     cats: list(p.get('cat')),
     verdicts: list(p.get('v')),
     min: Number(p.get('min')) || 0,
+    multi: p.get('multi') === '1',
     sort: SORTS[p.get('sort')] ? p.get('sort') : 'score',
   };
 }
@@ -36,6 +37,7 @@ export function writeState(s) {
   if (s.cats.length) p.set('cat', s.cats.join(','));
   if (s.verdicts.length) p.set('v', s.verdicts.join(','));
   if (s.min) p.set('min', String(s.min));
+  if (s.multi) p.set('multi', '1');
   if (s.sort !== 'score') p.set('sort', s.sort);
   const q = p.toString();
   return `#/${q ? `?${q}` : ''}`;
@@ -58,7 +60,8 @@ export function applyFilters(deals, s, skip = '') {
       (skip === 'store' || !s.stores.length || s.stores.includes(d.store)) &&
       (skip === 'cat' || !s.cats.length || s.cats.includes(d.cat)) &&
       (skip === 'v' || !s.verdicts.length || s.verdicts.includes(d.verdict)) &&
-      (skip === 'min' || d.pct >= s.min),
+      (skip === 'min' || d.pct >= s.min) &&
+      (skip === 'multi' || !s.multi || d.peers.length > 0),
   );
 }
 
@@ -71,5 +74,5 @@ export function toggle(values, value) {
 }
 
 export function activeCount(s) {
-  return (s.q ? 1 : 0) + s.stores.length + s.cats.length + s.verdicts.length + (s.min ? 1 : 0);
+  return (s.q ? 1 : 0) + s.stores.length + s.cats.length + s.verdicts.length + (s.min ? 1 : 0) + (s.multi ? 1 : 0);
 }

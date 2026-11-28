@@ -3,6 +3,7 @@
 
 import { buildCatalog, checkWindow, countBy } from './catalog.js';
 import { resultsList } from './cards.js';
+import { compareStrip } from './compare.js';
 import { dealPage, missingPage } from './detail.js';
 import { activeCount, applyFilters, readState, sortDeals, toggle, writeState } from './filters.js';
 import { activeStrip, filterPanel, searchBar } from './panel.js';
@@ -30,6 +31,7 @@ function summary() {
 function renderList() {
   const shown = sortDeals(applyFilters(deals, state), state.sort);
   $('facets').innerHTML = filterPanel(deals, state);
+  $('strip').innerHTML = activeCount(state) ? '' : compareStrip(deals);
   $('active').innerHTML = activeStrip(state, shown.length, deals.length);
   $('results').innerHTML = resultsList(shown);
   $('filters-count').textContent = activeCount(state) ? `(${activeCount(state)})` : '';
@@ -73,6 +75,7 @@ function onClick(e) {
   if (group === 'store') next.stores = toggle(state.stores, value);
   if (group === 'cat') next.cats = toggle(state.cats, value);
   if (group === 'v') next.verdicts = toggle(state.verdicts, value);
+  if (group === 'multi') next.multi = !state.multi;
   if (group === 'q') $('q').value = '';
   go(next);
 }

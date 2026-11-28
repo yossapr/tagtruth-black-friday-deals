@@ -33,7 +33,8 @@ app/
   js/filters.js     search, filters, sort, URL hash state
   js/panel.js       filter panel, search bar, active-filter strip
   js/cards.js       deal card and results grid
-  js/detail.js      one deal: evidence, price math, store comparison
+  js/detail.js      one deal: evidence, price math, score breakdown, store comparison
+  js/compare.js     "same product, different stores" strip
   js/main.js        boot, routing, events
 ```
 

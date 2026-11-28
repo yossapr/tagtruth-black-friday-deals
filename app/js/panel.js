@@ -21,8 +21,10 @@ export function filterPanel(deals, s) {
     const n = applyFilters(deals, s, 'min').filter((d) => d.pct >= m).length;
     return `<button type="button" class="step${s.min === m ? ' on' : ''}" data-group="min" data-value="${m}" aria-pressed="${s.min === m}">${m ? `${m}%+` : 'Any'}<em>${n}</em></button>`;
   }).join('');
+  const multiN = applyFilters(deals, s, 'multi').filter((d) => d.peers.length).length;
+  const multi = chip('multi', '1', 'Priced at 2+ stores', multiN, s.multi);
   return `<fieldset><legend>Is it really a deal?</legend><div class="chips">${verdicts}</div></fieldset>
-<fieldset><legend>Store</legend><div class="chips">${stores}</div></fieldset>
+<fieldset><legend>Store</legend><div class="chips">${stores}${multi}</div></fieldset>
 <fieldset><legend>Minimum discount</legend><div class="steps">${mins}</div></fieldset>
 <fieldset><legend>Category</legend><div class="chips">${cats}</div></fieldset>`;
 }
@@ -41,6 +43,7 @@ export function activeStrip(s, shown, total) {
   for (const k of s.cats) tags.push(['cat', k, CATEGORIES[k]]);
   for (const k of s.verdicts) tags.push(['v', k, VERDICTS[k].label]);
   if (s.min) tags.push(['min', '0', `${s.min}%+ off`]);
+  if (s.multi) tags.push(['multi', '1', 'Priced at 2+ stores']);
   const pills = tags.map(([g, v, l]) => `<button type="button" class="pill" data-group="${g}" data-value="${v}" data-clear="1">${esc(l)} ×</button>`).join('');
   return `<p class="showing"><b>${shown}</b> of ${total} deals, sorted by ${esc(SORTS[s.sort].label.toLowerCase())}</p>${pills}${tags.length ? '<button type="button" class="pill reset" data-reset="1">Clear all</button>' : ''}`;
 }
