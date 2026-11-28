@@ -69,6 +69,19 @@ export function sortDeals(deals, sort) {
   return [...deals].sort(SORTS[sort].fn);
 }
 
+// Keeps the first listing of each product group in an already sorted list, so the same product at several stores
+// shows as one card (its card lists the other stores). Returns the kept list and how many were folded in.
+export function foldSameProduct(sorted) {
+  const seen = new Set();
+  const kept = sorted.filter((d) => {
+    if (!d.group) return true;
+    if (seen.has(d.group)) return false;
+    seen.add(d.group);
+    return true;
+  });
+  return { kept, folded: sorted.length - kept.length };
+}
+
 export function toggle(values, value) {
   return values.includes(value) ? values.filter((v) => v !== value) : [...values, value];
 }

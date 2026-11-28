@@ -5,7 +5,7 @@ import { buildCatalog, checkWindow, countBy } from './catalog.js';
 import { resultsList } from './cards.js';
 import { compareStrip } from './compare.js';
 import { dealPage, missingPage } from './detail.js';
-import { activeCount, applyFilters, readState, sortDeals, toggle, writeState } from './filters.js';
+import { activeCount, applyFilters, foldSameProduct, readState, sortDeals, toggle, writeState } from './filters.js';
 import { activeStrip, filterPanel, searchBar } from './panel.js';
 import { VERDICT_ORDER, VERDICTS } from './verdict.js';
 
@@ -29,10 +29,11 @@ function summary() {
 }
 
 function renderList() {
-  const shown = sortDeals(applyFilters(deals, state), state.sort);
+  const sorted = sortDeals(applyFilters(deals, state), state.sort);
+  const { kept: shown, folded } = state.stores.length || state.multi ? { kept: sorted, folded: 0 } : foldSameProduct(sorted);
   $('facets').innerHTML = filterPanel(deals, state);
   $('strip').innerHTML = activeCount(state) ? '' : compareStrip(deals);
-  $('active').innerHTML = activeStrip(state, shown.length, deals.length);
+  $('active').innerHTML = activeStrip(state, shown.length, deals.length, folded);
   $('results').innerHTML = resultsList(shown);
   $('filters-count').textContent = activeCount(state) ? `(${activeCount(state)})` : '';
   for (const b of document.querySelectorAll('.legend-item')) b.classList.toggle('on', state.verdicts.includes(b.dataset.value));

@@ -27,7 +27,7 @@ function pickVerdict(deal, pct, { cheaper, confirmed, cheapest }) {
   if (deal.seller && pct >= 55) {
     return ['suspect', `${pct}% off a list price the marketplace seller set itself, not the store’s own price.`];
   }
-  if (deal.usualKind === 'estimated' && pct >= 30) {
+  if (deal.usualKind === 'estimated' && pct >= 30 && !confirmed) {
     return ['suspect', `${pct}% off ${deal.storeName}’s own “estimated value” of ${money(deal.usual)}, a reference price, not one it charged.`];
   }
   if (pct >= 65 && !deal.claim && !confirmed) {

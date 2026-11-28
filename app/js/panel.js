@@ -36,7 +36,7 @@ export function searchBar(s, total) {
 <label class="sort"><span>Sort</span><select id="sort">${sorts}</select></label>`;
 }
 
-export function activeStrip(s, shown, total) {
+export function activeStrip(s, shown, total, folded = 0) {
   const tags = [];
   if (s.q) tags.push(['q', '', `“${s.q}”`]);
   for (const k of s.stores) tags.push(['store', k, STORES[k].name]);
@@ -45,5 +45,6 @@ export function activeStrip(s, shown, total) {
   if (s.min) tags.push(['min', '0', `${s.min}%+ off`]);
   if (s.multi) tags.push(['multi', '1', 'Priced at 2+ stores']);
   const pills = tags.map(([g, v, l]) => `<button type="button" class="pill" data-group="${g}" data-value="${v}" data-clear="1">${esc(l)} ×</button>`).join('');
-  return `<p class="showing"><b>${shown}</b> of ${total} deals, sorted by ${esc(SORTS[s.sort].label.toLowerCase())}</p>${pills}${tags.length ? '<button type="button" class="pill reset" data-reset="1">Clear all</button>' : ''}`;
+  const fold = folded ? ` (+${folded} same-product listings folded into their cards)` : '';
+  return `<p class="showing"><b>${shown}</b> of ${total} deals${fold}, sorted by ${esc(SORTS[s.sort].label.toLowerCase())}</p>${pills}${tags.length ? '<button type="button" class="pill reset" data-reset="1">Clear all</button>' : ''}`;
 }

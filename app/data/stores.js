@@ -35,6 +35,12 @@ export const STORES = {
     link: (path) => `https://www.lenovo.com/us/en/p/${path}`,
     method: 'Read on Lenovo’s laptops page: Lenovo price and Lenovo’s “Est Value”, which is a reference, not a past selling price.',
   },
+  sonos: {
+    name: 'Sonos',
+    short: 'SONOS',
+    link: (slug) => `https://www.sonos.com/en-us/shop/${slug}`,
+    method: 'Read on Sonos’s own shop page: Sonos price, list price and saving.',
+  },
   amazon: {
     name: 'Amazon',
     short: 'AMZ',

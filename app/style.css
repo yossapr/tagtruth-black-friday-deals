@@ -112,6 +112,10 @@ legend { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-sp
 .store-bestbuy { background: #1d4fd8; }
 .store-walmart { background: #0a5aa8; }
 .store-amazon { background: #b4560a; }
+.store-lego { background: #c8102e; }
+.store-dell { background: #00447c; }
+.store-lenovo { background: #8a1c1c; }
+.store-sonos { background: #222; }
 .price { display: flex; align-items: baseline; gap: 8px; margin: 6px 0 4px; flex-wrap: wrap; }
 .price strong { font-size: 24px; letter-spacing: -0.5px; }
 .price s { color: var(--muted); }
