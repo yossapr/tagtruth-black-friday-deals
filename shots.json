@@ -1,6 +1,6 @@
 [
   { "file": "1-deals.jpg", "path": "#/", "viewport": { "width": 1280, "height": 800 } },
-  { "file": "2-filtered.jpg", "path": "#/?q=headphones&store=bestbuy&min=40&sort=pct", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "2-filtered.jpg", "path": "#/?q=headphones&store=bestbuy,walmart&cat=audio&min=30&sort=save", "viewport": { "width": 1280, "height": 800 } },
   { "file": "3-deal-evidence.jpg", "path": "#/deal/bby-jjgcqlyk5f", "viewport": { "width": 1280, "height": 800 } },
   { "file": "4-phone.jpg", "path": "#/", "viewport": { "width": 390, "height": 844 } }
 ]

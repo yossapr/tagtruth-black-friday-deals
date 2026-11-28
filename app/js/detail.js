@@ -1,7 +1,7 @@
 // One deal on its own page: the verdict and every piece of evidence behind it, the price arithmetic, the same product
 // at other stores, where and when the price was read, the shopper's conditions, and nearby deals.
 
-import { checkedLine, dealCard, esc, priceBlock, storeTag, verdictChip } from './cards.js';
+import { checkedLine, dealCard, esc, priceBlock, priceMeter, storeTag, verdictChip } from './cards.js';
 import { money, VERDICTS } from './verdict.js';
 
 function compareTable(d) {
@@ -31,6 +31,8 @@ export function dealPage(d, all) {
     <h2>Is it really a deal? ${verdictChip(d.verdict)} <span class="score">${d.score}<small>/100</small></span></h2>
     <p class="blurb">${esc(v.blurb)}</p>
     <ul class="evidence">${evidence}</ul>
+    ${priceMeter(d)}
+    <p class="parts"><b>Score:</b> ${d.scoreParts.map(([label, n]) => `<span class="${n < 0 ? 'neg' : ''}">${n > 0 ? '+' : ''}${n} ${esc(label)}</span>`).join('')}<span class="sum">= ${d.score}</span></p>
     <p class="source">Price source: <a href="${esc(d.readUrl)}" target="_blank" rel="noopener">${esc(d.readAt)}</a>. ${esc(d.readNote)}</p>
   </section>
   ${compareTable(d)}

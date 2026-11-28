@@ -13,6 +13,16 @@ export function priceBlock(d) {
   return `<div class="price"><strong>${money(d.sale)}</strong><s>${money(d.usual)}</s><span class="off">−${d.pct}%</span><span class="saved">save ${money(d.save)}</span></div>`;
 }
 
+// A price meter: how much of the reference price you pay, with ticks for the same product at other stores and for
+// a price a deals source called the low.
+export function priceMeter(d) {
+  const at = (x) => Math.max(2, Math.min(100, (x / d.usual) * 100)).toFixed(1);
+  const ticks = d.peers.map((p) => `<i class="tick" style="left:${at(p.sale)}%" title="${esc(p.storeName)} ${money(p.sale)}"></i>`);
+  if (d.claimPrice) ticks.push(`<i class="tick low" style="left:${at(d.claimPrice)}%" title="Reported low ${money(d.claimPrice)}"></i>`);
+  const ref = d.usualKind === 'estimated' ? 'est. value' : 'regular';
+  return `<div class="meter" aria-label="You pay ${100 - d.pct}% of the ${ref} price"><span class="bar"><b style="width:${at(d.sale)}%"></b>${ticks.join('')}</span><small>pay ${100 - d.pct}% of ${ref}${d.peers.length ? ` · ${d.peers.length + 1} stores` : ''}</small></div>`;
+}
+
 export function checkedLine(d) {
   return `<p class="checked"><span class="dot" aria-hidden="true"></span>Checked Nov 28, ${esc(d.at)} UTC · read on ${esc(d.readAt)}</p>`;
 }
@@ -27,8 +37,9 @@ function peersLine(d) {
   if (!d.peers.length) return '';
   const best = [d, ...d.peers].sort((a, b) => a.sale - b.sale)[0];
   const others = d.peers.map((p) => `${esc(p.storeName)} ${money(p.sale)}`).join(' · ');
-  const near = d.sale - best.sale <= Math.max(1, d.sale * 0.01);
-  const tag = best === d ? '<b>lowest of the stores checked</b>' : near ? 'same price, within $1' : `cheaper at ${esc(best.storeName)}`;
+  const close = (a, b) => Math.abs(a.sale - b.sale) <= Math.max(1, a.sale * 0.01);
+  const allSame = d.peers.every((p) => close(d, p));
+  const tag = allSame ? 'same price, within $1' : best === d ? '<b>lowest of the stores checked</b>' : close(d, best) ? 'within $1 of the lowest' : `cheaper at ${esc(best.storeName)}`;
   return `<p class="peers">Also: ${others} — ${tag}</p>`;
 }
 
@@ -38,6 +49,7 @@ export function dealCard(d) {
   <h3><a href="#/deal/${d.id}">${esc(d.product)}</a></h3>
   <p class="meta">${storeTag(d)}<span>${esc(d.catName)}</span></p>
   ${priceBlock(d)}
+  ${priceMeter(d)}
   <p class="why">${esc(d.evidence[0])}</p>
   ${peersLine(d)}
   <footer class="card-foot">${checkedShort(d)}<a class="go" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.storeName)} →</a></footer>

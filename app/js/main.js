@@ -16,7 +16,14 @@ function summary() {
   const w = checkWindow(deals);
   const stores = Object.keys(countBy(deals, 'store')).length;
   const byVerdict = countBy(deals, 'verdict');
-  $('stats').innerHTML = `<b>${deals.length}</b> deals · <b>${stores}</b> stores · prices checked Nov 28, 2026, ${w.from}–${w.to} UTC`;
+  const compared = new Set(deals.filter((d) => d.peers.length).map((d) => d.group)).size;
+  const tiles = [
+    [deals.length, 'deals checked'],
+    [stores, 'stores'],
+    [compared, 'compared across stores'],
+    [`${w.from}–${w.to}`, `UTC, Nov 28 checks`],
+  ];
+  $('stats').innerHTML = tiles.map(([n, label]) => `<div><dt>${n}</dt><dd>${label}</dd></div>`).join('');
   $('legend').innerHTML = VERDICT_ORDER.map((v) => `<button type="button" class="legend-item v-${v}" data-group="v" data-value="${v}" title="${VERDICTS[v].blurb}"><b>${byVerdict[v] || 0}</b> ${VERDICTS[v].label}</button>`).join('');
 }
 

@@ -6,7 +6,7 @@ import { CHECK_DAY, CONDITIONS, SOURCES, STORES } from '../data/stores.js';
 import { judgeDeal } from './verdict.js';
 
 function idFor(row) {
-  const tail = row.key.split('/').pop();
+  const tail = row.key.split('/').filter((part) => part && part !== '-').pop();
   return `${STORES[row.store].short.toLowerCase()}-${tail.toLowerCase()}`;
 }
 
@@ -23,7 +23,8 @@ function conditionFor(row) {
   if (row.refurb) return CONDITIONS.restored;
   if (row.seller) return CONDITIONS.marketplace;
   if (row.src) return CONDITIONS.source;
-  return CONDITIONS[row.badge] || '';
+  if (row.badge && CONDITIONS[row.badge]) return CONDITIONS[row.badge];
+  return row.usualKind === 'estimated' ? CONDITIONS.estimated : '';
 }
 
 export function buildCatalog() {
