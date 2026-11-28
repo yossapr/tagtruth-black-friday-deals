@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TagTruth — Black Friday deals, checked</title>
+<meta name="description" content="Black Friday and Cyber Monday 2026 deals, each price read at the store and judged: new low, strong, routine or inflated.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 15 15 3h12v12L15 27z' fill='%23111'/%3E%3Ccircle cx='21' cy='9' r='2.6' fill='%23f6c445'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#/" aria-label="TagTruth home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15 15 3h12v12L15 27z"/><circle cx="21" cy="9" r="2.6"/></svg>
+      <span>Tag<b>Truth</b></span>
+    </a>
+    <p class="tagline">Black Friday &amp; Cyber Monday deals, each price read at the store and judged: real deal or not.</p>
+    <p id="stats" class="stats"></p>
+  </div>
+  <div class="wrap"><div id="legend" class="legend" aria-label="Deals by verdict"></div></div>
+</header>
+<main class="wrap">
+  <div id="list" class="layout">
+    <aside class="panel">
+      <details id="filters" open>
+        <summary>Filters <span id="filters-count"></span></summary>
+        <div id="facets"></div>
+      </details>
+    </aside>
+    <section class="results">
+      <div id="searchbar" class="searchbar"></div>
+      <div id="active" class="active"></div>
+      <div id="results"></div>
+    </section>
+  </div>
+  <div id="detail"></div>
+</main>
+<footer class="wrap foot">
+  <p><b>How the prices were checked.</b> Best Buy and Walmart prices, regular prices and sellers were read on the stores' own pages on Nov 28, 2026. Amazon blocks automated readers, so its prices come from Engadget and 9to5Toys, named on each deal. apple.com was read to confirm Apple's usual prices. Prices change fast during Black Friday week: open the store link before you buy.</p>
+  <p>TagTruth is an independent list; it is not run by, and earns nothing from, any store.</p>
+</footer>
+</body>
+</html>
